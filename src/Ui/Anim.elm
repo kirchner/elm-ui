@@ -283,6 +283,14 @@ addTriggerToCssClass trigger css =
     }
 
 
+addIdentifierToCssClass : String -> Animator.Css -> Animator.Css
+addIdentifierToCssClass identifier css =
+    { css
+        | hash =
+            identifier ++ css.hash
+    }
+
+
 toAttr : Trigger -> Animator.Css -> Attribute msg
 toAttr trigger incomingCss =
     let
@@ -621,6 +629,7 @@ toReactionAttr identifier trigger incomingCss =
         css =
             incomingCss
                 |> addTriggerToCssClass trigger
+                |> addIdentifierToCssClass identifier
 
         props =
             if css.transition == "" then
